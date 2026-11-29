@@ -56,9 +56,6 @@ jobs:
       - name: Build with Maven
         run: mvn clean install -DskipTests
 
-      - name: Verify the build
-        run: mvn verify
-
       - name: Wait for Redis to be ready
         run: |
           for i in {1..10}; do
@@ -69,6 +66,11 @@ jobs:
             echo "Waiting for Redis..."
             sleep 5
           done
+          echo "Redis failed to become ready" >&2
+          exit 1
+
+      - name: Verify the build
+        run: mvn verify
 
       - name: Run tests
         run: mvn test
